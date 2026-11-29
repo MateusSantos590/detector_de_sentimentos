@@ -103,9 +103,9 @@ Abra `notebook.ipynb` no Jupyter, no VS Code ou no [Google Colab](https://colab.
 
 ## App publicado
 
-🔗 **Link:** _a adicionar após o deploy no Streamlit Community Cloud._
+🔗 **Link:** https://mateussantos590-detector-de-sentimentos-app-tkpz9d.streamlit.app/
 
-Para publicar: em [share.streamlit.io](https://share.streamlit.io), clique em *New app*, escolha este repositório, a branch `main` e o arquivo `app.py`.
+Para publicar sua própria cópia: em [share.streamlit.io](https://share.streamlit.io), clique em *New app*, escolha este repositório, a branch `main` e o arquivo `app.py`.
 
 ## Ferramentas e contribuições
 

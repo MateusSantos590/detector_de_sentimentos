@@ -1,8 +1,19 @@
 # 💬 Detector de Sentimento em Português
 
+[![CI](https://github.com/mateussantos590/detector_de_sentimentos/actions/workflows/ci.yml/badge.svg)](https://github.com/mateussantos590/detector_de_sentimentos/actions/workflows/ci.yml)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://mateussantos590-detector-de-sentimentos-app-tkpz9d.streamlit.app/)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+
 Projeto de entrada em IA aplicada: classificar o sentimento de avaliações em português (**positivo**, **neutro** ou **negativo**) usando um modelo **pré-treinado** do Hugging Face, **sem treinamento**. O foco está em usar um modelo pronto, medir o desempenho e entender onde ele falha.
 
 ![Interface do app](images/screenshot.png)
+
+## Funcionalidades
+
+- **Texto único:** classifica uma avaliação e mostra a probabilidade de cada classe.
+- **Análise em lote:** envie um CSV (até 500 linhas), veja o resumo por sentimento e baixe os resultados.
+- **API Python reutilizável:** `classificar_sentimento()` e `classificar_lote()` em `src/sentiment.py`.
+- **Qualidade:** testes automatizados (pytest), lint/format (ruff) e CI no GitHub Actions.
 
 ## Pergunta central
 
@@ -67,8 +78,13 @@ Exemplos de erros (a análise completa dos 8 erros está no notebook):
 ```
 ├── app.py              # interface Streamlit
 ├── notebook.ipynb      # exploração, testes, acurácia e análise de erros
-├── src/sentiment.py    # função reutilizável classificar_sentimento()
-├── requirements.txt
+├── src/sentiment.py    # classificar_sentimento() e classificar_lote()
+├── tests/              # testes unitários (modelo falso) e de integração
+├── .github/workflows/  # CI: ruff + pytest
+├── .streamlit/         # tema e configuração do servidor
+├── pyproject.toml      # configuração de ruff e pytest
+├── requirements.txt    # dependências do app (usadas no deploy)
+├── requirements-dev.txt
 ├── images/screenshot.png
 └── README.md
 ```
@@ -91,10 +107,22 @@ Na primeira execução, o modelo (~540 MB) é baixado do Hugging Face. Depois, e
 ### Usar a função em outro código
 
 ```python
-from src.sentiment import classificar_sentimento
+from src.sentiment import classificar_lote, classificar_sentimento
 
 classificar_sentimento("O produto chegou rápido e funcionou perfeitamente.")
-# {'texto': '...', 'rotulo': 'positivo', 'score': 0.91}
+# {'texto': '...', 'rotulo': 'positivo', 'score': 0.91,
+#  'probabilidades': {'positivo': 0.91, 'negativo': 0.06, 'neutro': 0.03}}
+
+classificar_lote(["Adorei!", "Péssimo atendimento."])  # lista de dicionários, mesma ordem
+```
+
+### Testes e qualidade
+
+```bash
+pip install -r requirements-dev.txt
+pytest                 # testes unitários (rápidos, sem baixar o modelo)
+pytest -m integracao   # teste com o modelo real
+ruff check . && ruff format --check .
 ```
 
 ### Notebook

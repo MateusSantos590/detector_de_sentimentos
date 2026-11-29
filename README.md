@@ -106,3 +106,28 @@ Abra `notebook.ipynb` no Jupyter, no VS Code ou no [Google Colab](https://colab.
 🔗 **Link:** _a adicionar após o deploy no Streamlit Community Cloud._
 
 Para publicar: em [share.streamlit.io](https://share.streamlit.io), clique em *New app*, escolha este repositório, a branch `main` e o arquivo `app.py`.
+
+## Ferramentas e contribuições
+
+Ferramentas usadas no desenvolvimento deste projeto:
+
+| Ferramenta | Papel no projeto |
+|---|---|
+| [Python](https://www.python.org/) | Linguagem do projeto inteiro: notebook, função e app |
+| [Hugging Face Transformers](https://huggingface.co/docs/transformers) | Biblioteca que baixa o modelo e executa o `pipeline` de análise de sentimento |
+| [Hugging Face Hub](https://huggingface.co/) | Hospeda o modelo pré-treinado `lxyuan/distilbert-base-multilingual-cased-sentiments-student` |
+| [PyTorch](https://pytorch.org/) | Motor que faz os cálculos da rede neural por trás do modelo |
+| [Streamlit](https://streamlit.io/) | Cria a interface web a partir de um script Python |
+| [Streamlit Community Cloud](https://streamlit.io/cloud) | Hospedagem gratuita do app |
+| [pandas](https://pandas.pydata.org/) | Tabela de resultados, acurácia e matriz de confusão no notebook |
+| [Jupyter](https://jupyter.org/) | Ambiente do notebook de exploração e avaliação |
+| [Git](https://git-scm.com/) e [GitHub](https://github.com/) | Controle de versão e publicação do código |
+| [Playwright](https://playwright.dev/) | Teste automatizado da interface e captura do print do app |
+| [Claude Code](https://claude.com/claude-code) (Anthropic) | Assistente de IA usado para gerar o código, executar e avaliar o modelo, escrever a análise de erros e a documentação |
+
+### Autoria
+
+- **Mateus Santos**: idealização, especificação do projeto, revisão e publicação.
+- **Claude Code**: implementação assistida (notebook, `src/sentiment.py`, `app.py`, testes e README).
+
+Agradecimento ao autor do modelo, [lxyuan](https://huggingface.co/lxyuan), por disponibilizá-lo sob licença Apache-2.0.
